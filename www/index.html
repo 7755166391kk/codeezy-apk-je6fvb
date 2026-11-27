@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض دمشق الدولي للسيارات | الفخامة والأداء في قلب دمشق</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fffbe6',
+                            100: '#fff3b3',
+                            400: '#eab308',
+                            500: '#d97706',
+                            600: '#b45309',
+                            900: '#451a03',
+                        },
+                        darkbg: '#0b0f17',
+                        darkcard: '#131b29',
+                        darkborder: '#1e293b'
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-darkbg text-slate-100 font-cairo antialiased selection:bg-amber-500 selection:text-slate-950 flex flex-col min-h-screen">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-6 left-6 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-darkbg/90 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-amber-600 to-amber-400 flex items-center justify-center text-slate-950 shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
+                    <i data-lucide="car" class="w-6 h-6 stroke-[2.5]"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-black tracking-tight text-white block leading-tight">معرض دمشق</span>
+                    <span class="text-xs text-amber-400 font-semibold tracking-widest block uppercase">Damascus Motors</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#hero" class="text-slate-300 hover:text-amber-400 transition-colors">الرئيسية</a>
+                <a href="#catalog" class="text-slate-300 hover:text-amber-400 transition-colors">قائمة السيارات</a>
+                <a href="#test-drive" class="text-slate-300 hover:text-amber-400 transition-colors">حجز تجربة قيادة</a>
+                <a href="#about" class="text-slate-300 hover:text-amber-400 transition-colors">عن المعرض</a>
+                <a href="#contact" class="text-slate-300 hover:text-amber-400 transition-colors">التواصل والفرع</a>
+            </nav>
+
+            <!-- Actions -->
+            <div class="flex items-center gap-3">
+                <button id="admin-panel-btn" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-xs font-semibold border border-slate-700 transition-all">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-amber-400"></i>
+                    <span>إدارة المعرض</span>
+                </button>
+                <a href="#test-drive" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-bold text-sm shadow-lg shadow-amber-500/25 transition-all hover:scale-[1.02]">
+                    <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                    <span>احجز تجربتك</span>
+                </a>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-b border-slate-800 bg-darkcard px-4 pt-2 pb-6 space-y-3">
+            <a href="#hero" class="mobile-nav-link block py-2 px-3 rounded-lg text-slate-300 hover:bg-slate-800">الرئيسية</a>
+            <a href="#catalog" class="mobile-nav-link block py-2 px-3 rounded-lg text-slate-300 hover:bg-slate-800">قائمة السيارات</a>
+            <a href="#test-drive" class="mobile-nav-link block py-2 px-3 rounded-lg text-slate-300 hover:bg-slate-800">حجز تجربة قيادة</a>
+            <a href="#about" class="mobile-nav-link block py-2 px-3 rounded-lg text-slate-300 hover:bg-slate-800">عن المعرض</a>
+            <a href="#contact" class="mobile-nav-link block py-2 px-3 rounded-lg text-slate-300 hover:bg-slate-800">التواصل والفرع</a>
+            <button id="mobile-admin-btn" class="w-full text-right py-2 px-3 rounded-lg text-amber-400 hover:bg-slate-800 flex items-center gap-2">
+                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                <span>لوحة التحكم والإدارة</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <!-- Hero Section -->
+        <section id="hero" class="relative min-h-[85vh] flex items-center justify-center overflow-hidden border-b border-slate-800/80">
+            <!-- Background Overlay & Image -->
+            <div class="absolute inset-0 bg-gradient-to-t from-darkbg via-darkbg/70 to-darkbg/40 z-10"></div>
+            <img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=1600&q=85" alt="سيارة فاخرة في دمشق" class="absolute inset-0 w-full h-full object-cover object-center scale-105 transform transition-transform duration-10000 ease-out" id="hero-bg">
+
+            <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/80 border border-amber-500/30 text-amber-400 text-xs sm:text-sm font-semibold mb-6 backdrop-blur-md">
+                    <i data-lucide="map-pin" class="w-4 h-4"></i>
+                    <span>دمشق - أوتستراد المزة الرئيسي</span>
+                </div>
+                
+                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-white tracking-tight leading-tight mb-6">
+                    قمة الفخامة والأداء <br class="hidden sm:inline">
+                    <span class="bg-gradient-to-r from-amber-200 via-amber-400 to-amber-600 bg-clip-text text-transparent">في قلب العاصمة دمشق</span>
+                </h1>
+                
+                <p class="max-w-2xl mx-auto text-base sm:text-xl text-slate-300 mb-10 leading-relaxed font-light">
+                    تشكيلة حصريّة من أحدث السيارات الفارهة، الرياضية، والعائلية ذات الجودة العالية مع خدمات فحص شامل وتجربة قيادة متميزة.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto">
+                    <a href="#catalog" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-bold text-base shadow-xl shadow-amber-500/20 flex items-center justify-center gap-3 transition-all hover:scale-105">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                        <span>استعرض الأسطول المتوفر</span>
+                    </a>
+                    <a href="#test-drive" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-slate-900/90 border border-slate-700 hover:bg-slate-800 text-white font-semibold text-base flex items-center justify-center gap-3 backdrop-blur-sm transition-all">
+                        <i data-lucide="key-round" class="w-5 h-5 text-amber-400"></i>
+                        <span>طلب حجز موعد قيادة</span>
+                    </a>
+                </div>
+
+                <!-- Showroom Highlights Counter -->
+                <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto border-t border-slate-800/80 pt-10 text-right">
+                    <div class="p-4 rounded-2xl bg-darkcard/60 border border-slate-800/60 backdrop-blur-sm">
+                        <div class="text-2xl sm:text-3xl font-black text-amber-400 mb-1" id="stat-total-cars">+25</div>
+                        <div class="text-xs sm:text-sm text-slate-400">سيارة فاخرة جاهزة للتسليم</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-darkcard/60 border border-slate-800/60 backdrop-blur-sm">
+                        <div class="text-2xl sm:text-3xl font-black text-amber-400 mb-1">100%</div>
+                        <div class="text-xs sm:text-sm text-slate-400">فحص وتوثيق فني شامل</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-darkcard/60 border border-slate-800/60 backdrop-blur-sm">
+                        <div class="text-2xl sm:text-3xl font-black text-amber-400 mb-1">15+</div>
+                        <div class="text-xs sm:text-sm text-slate-400">سنوات من الثقة والخبرة</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-darkcard/60 border border-slate-800/60 backdrop-blur-sm">
+                        <div class="text-2xl sm:text-3xl font-black text-amber-400 mb-1">24/7</div>
+                        <div class="text-xs sm:text-sm text-slate-400">دعم واستشارات شراء وتخليص</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Catalog Section -->
+        <section id="catalog" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 border-b border-slate-800 pb-8">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-amber-400 text-sm font-semibold mb-2">
+                        <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                        <span>أسطول السيارات المتوفرة</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-black text-white">اختر سيارتك القادمة</h2>
+                    <p class="text-slate-400 mt-2 text-sm sm:text-base">تصفّح قائمة سيارات المعرض مع تفاصيل المحرك، السعر بالدولار والليرة السورية.</p>
+                </div>
+
+                <!-- Currency Display Indicator / Quick Info -->
+                <div class="flex items-center gap-3 bg-darkcard p-3 rounded-xl border border-slate-800 text-xs text-slate-300">
+                    <i data-lucide="info" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                    <span>الأسعار معروضة بالدولار الأمريكي مع تقريب بالليرة السورية لتسهيل التقدير.</span>
+                </div>
+            </div>
+
+            <!-- Filters Bar -->
+            <div class="bg-darkcard border border-slate-800 rounded-2xl p-5 mb-10 shadow-xl">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    
+                    <!-- Search Input -->
+                    <div class="lg:col-span-2 relative">
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">البحث برقم النموذج أو الاسم</label>
+                        <div class="relative">
+                            <input type="text" id="search-input" placeholder="مثال: مرسيدس G63، بي إم دبليو، تويوتا..." class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-4 py-2.5 pr-10 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-all">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3.5 top-3.5"></i>
+                        </div>
+                    </div>
+
+                    <!-- Brand Filter -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">الشركة المصنعة</label>
+                        <select id="brand-filter" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-amber-500 transition-all">
+                            <option value="ALL">جميع الماركات</option>
+                            <option value="Mercedes-Benz">مرسيدس (Mercedes-Benz)</option>
+                            <option value="BMW">بي إم دبليو (BMW)</option>
+                            <option value="Audi">أودي (Audi)</option>
+                            <option value="Land Rover">رانج روفر (Land Rover)</option>
+                            <option value="Toyota">تويوتا (Toyota)</option>
+                            <option value="Porsche">بورشه (Porsche)</option>
+                            <option value="Hyundai">هيونداي (Hyundai)</option>
+                        </select>
+                    </div>
+
+                    <!-- Body Type Filter -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">فئة السيارة</label>
+                        <select id="type-filter" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-amber-500 transition-all">
+                            <option value="ALL">جميع الفئات</option>
+                            <option value="SUV">دفع رباعي (SUV)</option>
+                            <option value="Sedan">سيدان فاخر (Sedan)</option>
+                            <option value="Coupe">كوبيه سبورت (Coupe)</option>
+                        </select>
+                    </div>
+
+                    <!-- Condition Filter -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">حالة السيارة</label>
+                        <select id="condition-filter" class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-amber-500 transition-all">
+                            <option value="ALL">الكل (جديد ومستعمل)</option>
+                            <option value="NEW">جديدة (0 كم)</option>
+                            <option value="USED">مستعملة بحالة الوكالة</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <!-- Bottom Filter Controls -->
+                <div class="mt-4 pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4 text-xs">
+                    <div class="flex items-center gap-3">
+                        <span class="text-slate-400">الترتيب حسب:</span>
+                        <select id="sort-filter" class="bg-slate-900 border border-slate-700/70 rounded-lg px-2.5 py-1 text-slate-200">
+                            <option value="default">التلقائي</option>
+                            <option value="price-asc">السعر: من الأقل للأعلى</option>
+                            <option value="price-desc">السعر: من الأعلى للأقل</option>
+                            <option value="year-desc">الأحدث صنعاً</option>
+                        </select>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <span id="results-count" class="text-amber-400 font-semibold">جارٍ تحميل السيارات...</span>
+                        <button id="reset-filters-btn" class="text-slate-400 hover:text-white underline transition-colors flex items-center gap-1">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            إعادة ضبط الفلاتر
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cars Grid -->
+            <div id="cars-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Dynamic Car Cards Will Be Inserted Here via JS -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="hidden py-16 text-center bg-darkcard/50 border border-slate-800 rounded-3xl">
+                <div class="w-16 h-16 bg-slate-800/80 rounded-full flex items-center justify-center mx-auto text-amber-400 mb-4">
+                    <i data-lucide="search-x" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">لم نجد أي سيارة تطابق خيارات البحث</h3>
+                <p class="text-slate-400 text-sm max-w-md mx-auto mb-6">جرب تغيير كلمات البحث أو إعادة ضبط خيارات الفلترة لعرض الأسطول المتوفر.</p>
+                <button id="clear-search-btn" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm inline-flex items-center gap-2">
+                    <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                    عرض كافة السيارات
+                </button>
+            </div>
+        </section>
+
+        <!-- Booking Test Drive Section -->
+        <section id="test-drive" class="py-20 bg-gradient-to-b from-darkbg via-slate-950 to-darkbg border-y border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Left Info Banner -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold">
+                            <i data-lucide="gauge" class="w-4 h-4"></i>
+                            <span>تجربة قيادة استثنائية</span>
+                        </div>
+                        
+                        <h2 class="text-3xl sm:text-5xl font-black text-white leading-tight">
+                            عش تجربة الفخامة وقوّة الأداء قبل الشراء
+                        </h2>
+                        
+                        <p class="text-slate-300 text-base leading-relaxed">
+                            يقدم معرض دمشق الدولي خدمة تجربة القيادة المجانية المباشرة مع مرافق خبير. اختر السيارة والموعد المناسب لزيارة مقرنا في أوتستراد المزة.
+                        </p>
+
+                        <!-- Features Checklist -->
+                        <div class="space-y-4 pt-4 border-t border-slate-800">
+                            <div class="flex items-start gap-3">
+                                <div class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i data-lucide="check" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-bold text-sm">مرافقة خبير فني</h4>
+                                    <p class="text-slate-400 text-xs">شرح كامل لكافة مواصفات السيارة وأنظمة الأمان أثناء التجربة.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3">
+                                <div class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i data-lucide="check" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-bold text-sm">طرق مجربة ومجهزة</h4>
+                                    <p class="text-slate-400 text-xs">مسار مخصص لاختبار تسارع المحرك، العزل الصوتي والراحة.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3">
+                                <div class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i data-lucide="check" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-bold text-sm">حجز مرن وشفاف</h4>
+                                    <p class="text-slate-400 text-xs">تأكيد فوري لرسالتك عبر الهاتف أو الواتساب.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick WhatsApp direct -->
+                        <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                                    <i data-lucide="message-square" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-400">تفضل التواصل المباشر عبر الواتساب؟</div>
+                                    <div class="text-white font-bold text-sm">+963 911 223 344</div>
+                                </div>
+                            </div>
+                            <a href="https://wa.me/963911223344" target="_blank" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all">
+                                مراسلة
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Booking Form Card -->
+                    <div class="lg:col-span-7">
+                        <div class="bg-darkcard border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-amber-500/5 rounded-full blur-2xl pointer-events-none"></div>
+
+                            <div class="flex items-center justify-between mb-8 pb-4 border-b border-slate-800">
+                                <div>
+                                    <h3 class="text-2xl font-bold text-white">نموذج حجز تجربة قيادة</h3>
+                                    <p class="text-slate-400 text-xs mt-1">يرجى ملء كافة البيانات لتأكيد الحضور</p>
+                                </div>
+                                <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center">
+                                    <i data-lucide="calendar" class="w-5 h-5"></i>
+                                </div>
+                            </div>
+
+                            <form id="booking-form" class="space-y-5">
+                                <!-- Select Car -->
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-300 mb-2">السيارة المطلوبة لتجربة القيادة <span class="text-amber-500">*</span></label>
+                                    <select id="booking-car-select" required class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-4 py-3 text-sm text-slate-100 focus:outline-none focus:border-amber-500 transition-all">
+                                        <option value="" disabled selected>اختر السيارة من القائمة...</option>
+                                        <!-- Populated via JS -->
+                                    </select>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <!-- Full Name -->
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-300 mb-2">الاسم الكامل <span class="text-amber-500">*</span></label>
+                                        <div class="relative">
+                                            <input type="text" id="booking-name" required placeholder="مثال: حسام الدين حمصي" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-4 py-3 pr-10 text-sm text-slate-100 focus:outline-none focus:border-amber-500 transition-all">
+                                            <i data-lucide="user" class="w-4 h-4 text-slate-500 absolute right-3.5 top-3.5"></i>
+                                        </div>
+                                    </div>
+
+                                    <!-- Phone Number -->
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-300 mb-2">رقم الهاتف (سوريا) <span class="text-amber-500">*</span></label>
+                                        <div class="relative">
+                                            <input type="tel" id="booking-phone" required placeholder="09XX XXX XXX" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-4 py-3 pr-10 text-sm text-slate-100 focus:outline-none focus:border-amber-500 transition-all" text-left dir="ltr">
+                                            <i data-lucide="phone" class="w-4 h-4 text-slate-500 absolute right-3.5 top-3.5"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <!-- Date -->
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-300 mb-2">التاريخ المفضل <span class="text-amber-500">*</span></label>
+                                        <input type="date" id="booking-date" required class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-4 py-3 text-sm text-slate-100 focus:outline-none focus:border-amber-500 transition-all">
+                                    </div>
+
+                                    <!-- Time Slot -->
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-300 mb-2">التوقيت المناسب <span class="text-amber-500">*</span></label>
+                                        <select id="booking-time" required class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-4 py-3 text-sm text-slate-100 focus:outline-none focus:border-amber-500 transition-all">
+                                            <option value="" disabled selected>اختر الفترة الزمنيّة...</option>
+                                            <option value="10:00 صباحاً - 12:00 ظهراً">10:00 صباحاً - 12:00 ظهراً</option>
+                                            <option value="12:00 ظهراً - 02:00 شهراً">12:00 ظهراً - 02:00 ظهراً</option>
+                                            <option value="04:00 عصراً - 06:00 مساءً">04:00 عصراً - 06:00 مساءً</option>
+                                            <option value="06:00 مساءً - 08:00 مساءً">06:00 مساءً - 08:00 مساءً</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Driver License Check -->
+                                <div class="flex items-center gap-3 bg-slate-900/60 p-3.5 rounded-xl border border-slate-800">
+                                    <input type="checkbox" id="booking-license" required class="w-4 h-4 accent-amber-500 rounded cursor-pointer">
+                                    <label for="booking-license" class="text-xs text-slate-300 cursor-pointer">
+                                        أؤكد أنني أحمل شهادة قيادة سورية أو دولية سارية المفعول أثناء تجربة القيادة.
+                                    </label>
+                                </div>
+
+                                <!-- Notes -->
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-300 mb-2">ملاحظات أو طلبات خاصة (اختياري)</label>
+                                    <textarea id="booking-notes" rows="3" placeholder="أضف أي استفسار حول المواصفات أو خيارات التمويل..." class="w-full bg-slate-900 border border-slate-700/80 rounded-xl p-3 text-sm text-slate-100 focus:outline-none focus:border-amber-500 transition-all"></textarea>
+                                </div>
+
+                                <!-- Submit Button -->
+                                <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-black text-base shadow-lg shadow-amber-500/25 flex items-center justify-center gap-2 transition-all hover:scale-[1.01]">
+                                    <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                                    <span>تأكيد طلب حجز التجربة</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- About Damascus Showroom -->
+        <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+                    <div class="relative rounded-3xl overflow-hidden border border-slate-800 shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1562911791-c7a97b729ec5?w=1000&q=80" alt="صالة عرض معرض دمشق" class="w-full h-[450px] object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-darkbg via-transparent to-transparent"></div>
+                    </div>
+                    <!-- Overlay Floating Card -->
+                    <div class="absolute -bottom-6 -left-6 bg-darkcard border border-slate-800 p-5 rounded-2xl shadow-2xl hidden sm:flex items-center gap-4 max-w-xs">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="award" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <div class="text-white font-bold text-sm">الرائد في دمشق</div>
+                            <div class="text-slate-400 text-xs">أفضل خدمة عملاء وسيارات مفحوصة بدقة high-standard.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="inline-flex items-center gap-2 text-amber-400 text-sm font-semibold">
+                        <i data-lucide="building-2" class="w-4 h-4"></i>
+                        <span>عن معرض دمشق الدولي</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-black text-white leading-tight">
+                        وجهتكم الأولى للسيارات الفاخرة المعتمدة في سوريا
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        تأسس معرض دمشق الدولي للسيارات لتقديم مفهوم جديد وراقٍ لشراء وتجربة السيارات في دمشق. نوفر أسطولاً متجدداً من أحدث الموديلات العالمية مع توثيق كفالات وتسهيلات في نقل الملكية والإجراءات الجمركية.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-4 pt-2">
+                        <div class="p-4 rounded-xl bg-darkcard border border-slate-800">
+                            <i data-lucide="shield-check" class="w-6 h-6 text-amber-400 mb-2"></i>
+                            <h4 class="text-white font-bold text-sm mb-1">ضمان السلامة</h4>
+                            <p class="text-slate-400 text-xs">فحص أجزاء المحرك، الشاسي والأنظمة الالكترونية.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-darkcard border border-slate-800">
+                            <i data-lucide="banknote" class="w-6 h-6 text-amber-400 mb-2"></i>
+                            <h4 class="text-white font-bold text-sm mb-1">شفافية الأسعار</h4>
+                            <p class="text-slate-400 text-xs">تسعير واقعي ومنافس بالدولار وما يعادله محلياً.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact & Location Section -->
+        <section id="contact" class="py-20 bg-darkcard/50 border-t border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <h2 class="text-3xl sm:text-4xl font-black text-white mb-3">تفضل بزيارة صالة العرض</h2>
+                    <p class="text-slate-400 text-sm sm:text-base">يسعدنا استقبالكم في موقعنا المميز في العاصمة دمشق طيلة أيام الأسبوع</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Location Card -->
+                    <div class="bg-darkcard border border-slate-800 p-6 rounded-2xl flex flex-col items-start">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-4">
+                            <i data-lucide="map-pin" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">العنوان في دمشق</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                            دمشق - أوتستراد المزة الرئيسي - بجانب برج الجلاء، سوريا.
+                        </p>
+                        <a href="https://maps.google.com" target="_blank" class="mt-auto text-xs font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1">
+                            <span>فتح على الخريطة</span>
+                            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+
+                    <!-- Hours Card -->
+                    <div class="bg-darkcard border border-slate-800 p-6 rounded-2xl flex flex-col items-start">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-4">
+                            <i data-lucide="clock" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">أوقات العمل</h3>
+                        <ul class="text-slate-300 text-sm space-y-2 w-full">
+                            <li class="flex justify-between border-b border-slate-800 pb-1.5">
+                                <span>السبت - الخميس:</span>
+                                <span class="font-bold text-white">09:00 ص - 09:00 م</span>
+                            </li>
+                            <li class="flex justify-between">
+                                <span>الجمعة:</span>
+                                <span class="text-amber-400 font-medium">04:00 ع - 09:00 م</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Contact Phones -->
+                    <div class="bg-darkcard border border-slate-800 p-6 rounded-2xl flex flex-col items-start">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-4">
+                            <i data-lucide="phone-call" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">اتصل بنا أو واتساب</h3>
+                        <div class="text-slate-300 text-sm space-y-2 mb-4">
+                            <p class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-slate-400"></i> +963 11 661 2345 (أرضي)</p>
+                            <p class="flex items-center gap-2"><i data-lucide="smartphone" class="w-4 h-4 text-slate-400"></i> +963 911 223 344 (جوال)</p>
+                            <p class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-slate-400"></i> info@damascus-motors.sy</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-darkbg border-t border-slate-800 py-10 text-xs text-slate-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-amber-500 flex items-center justify-center text-slate-950 font-bold">
+                    <i data-lucide="car" class="w-4 h-4"></i>
+                </div>
+                <div>
+                    <span class="text-slate-200 font-bold">معرض دمشق الدولي للسيارات</span> - جميع الحقوق محفوظة &copy; <span id="year-span"></span>
+                </div>
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="#hero" class="hover:text-amber-400">الرئيسية</a>
+                <a href="#catalog" class="hover:text-amber-400">السيارات</a>
+                <a href="#test-drive" class="hover:text-amber-400">طلب قيادة</a>
+                <button id="footer-admin-btn" class="hover:text-amber-400 underline">لوحة الإدارة</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Car Detail Modal -->
+    <div id="car-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-darkcard border border-slate-800 rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl transform transition-all my-8 relative">
+            
+            <!-- Close Button -->
+            <button id="close-modal-btn" class="absolute top-4 left-4 z-10 w-10 h-10 rounded-full bg-slate-900/80 hover:bg-slate-800 text-slate-300 flex items-center justify-center border border-slate-700 transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div id="modal-content">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin & Management Drawer/Modal -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-darkcard border border-slate-800 rounded-3xl max-w-4xl w-full p-6 sm:p-8 shadow-2xl relative my-8">
+            <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-800">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white">لوحة إدارة المعرض والحجوزات</h3>
+                        <p class="text-xs text-slate-400">إدارة طلبات تجارب القيادة والسيارات المعروضة (حفظ محلي LocalStorage)</p>
+                    </div>
+                </div>
+                <button id="close-admin-btn" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <!-- Tabs Nav -->
+            <div class="flex border-b border-slate-800 mb-6 gap-4">
+                <button id="tab-bookings-btn" class="px-4 py-2 border-b-2 border-amber-500 text-amber-400 font-bold text-sm flex items-center gap-2">
+                    <i data-lucide="list-checks" class="w-4 h-4"></i>
+                    <span>طلبات القيادة (<span id="bookings-count-badge">0</span>)</span>
+                </button>
+                <button id="tab-cars-btn" class="px-4 py-2 border-b-2 border-transparent text-slate-400 hover:text-slate-200 font-bold text-sm flex items-center gap-2">
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                    <span>إضافة / إدارة السيارات</span>
+                </button>
+            </div>
+
+            <!-- Tab Content 1: Bookings List -->
+            <div id="admin-tab-bookings" class="space-y-4">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-xs font-semibold text-slate-400">قائمة الحجوزات الواردة من نموذج الموقع:</span>
+                    <button id="clear-all-bookings-btn" class="text-xs text-rose-400 hover:underline flex items-center gap-1">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        مسح كافة الحجوزات
+                    </button>
+                </div>
+
+                <div id="bookings-list-container" class="max-h-[350px] overflow-y-auto space-y-3 pr-1">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- Tab Content 2: Add New Car Form -->
+            <div id="admin-tab-cars" class="hidden">
+                <form id="add-car-form" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">اسم السيارة والطرّاز</label>
+                            <input type="text" id="car-name" required placeholder="مثال: Mercedes-Benz G63 AMG" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-100">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">الشركة المصنعة</label>
+                            <select id="car-brand" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-100">
+                                <option value="Mercedes-Benz">مرسيدس (Mercedes-Benz)</option>
+                                <option value="BMW">بي إم دبليو (BMW)</option>
+                                <option value="Audi">أودي (Audi)</option>
+                                <option value="Land Rover">رانج روفر (Land Rover)</option>
+                                <option value="Toyota">تويوتا (Toyota)</option>
+                                <option value="Porsche">بورشه (Porsche)</option>
+                                <option value="Hyundai">هيونداي (Hyundai)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">السعر بالدولار ($)</label>
+                            <input type="number" id="car-price" required placeholder="125000" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-100">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">سنة الصنع</label>
+                            <input type="number" id="car-year" required placeholder="2024" value="2024" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-100">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">الفئة</label>
+                            <select id="car-type" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-100">
+                                <option value="SUV">دفع رباعي (SUV)</option>
+                                <option value="Sedan">سيدان (Sedan)</option>
+                                <option value="Coupe">كوبيه (Coupe)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">الحالة</label>
+                            <select id="car-condition" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-100">
+                                <option value="NEW">جديدة (0 كم)</option>
+                                <option value="USED">مستعملة</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">الكيلومترات (المسافة)</label>
+                            <input type="text" id="car-mileage" placeholder="0 كم أو 15,000 كم" value="0 كم" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-100">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">المحرك / القوة</label>
+                            <input type="text" id="car-engine" placeholder="V8 Biturbo - 585 حصان" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-100">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">رابط صورة السيارة (Image URL)</label>
+                        <input type="url" id="car-image" placeholder="https://images.unsplash.com/..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-100" text-left dir="ltr">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">الوصف العام والمواصفات</label>
+                        <textarea id="car-description" rows="2" placeholder="أدخل تفاصيل الإضافات واللون والضمان..." class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-sm text-slate-100"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm flex items-center justify-center gap-2">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        <span>إضافة السيارة إلى قائمة المعرض</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application JavaScript Layer -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

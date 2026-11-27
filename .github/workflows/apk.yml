@@ -1,0 +1,36 @@
+name: Build APK
+on:
+  push:
+    paths:
+      - "www/**"
+      - "app.json"
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Build
+        run: |
+          mkdir build && cd build
+          npm init -y >/dev/null
+          npm i @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 >/dev/null
+          cp -r ../www www
+          npx cap init "$(jq -r .name ../app.json)" "$(jq -r .id ../app.json)" --web-dir www
+          npx cap add android
+          npx cap sync android
+          cd android && ./gradlew assembleDebug --no-daemon
+      - name: Release
+        run: |
+          cp build/android/app/build/outputs/apk/debug/app-debug.apk app.apk
+          gh release create "apk-${{ github.run_number }}" app.apk --title "APK ${{ github.run_number }}" --notes "Built by Codeezy"
+        env:
+          GH_TOKEN: ${{ github.token }}
